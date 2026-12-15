@@ -1,5 +1,8 @@
 # 🎄Tom's Advent of Code 2026🎁
 
+My attempt at this years AOC, struggling through Rust for the first time.
+
+*NOTE - I'll be using *some* AI to hold my hand through syntax and new methods
 
 
 
