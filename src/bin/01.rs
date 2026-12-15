@@ -23,16 +23,29 @@ fn main() {
   //==== Sort ID's into Vector ====
   let sorted_vector = sort_ids(&freq_map);
 
-  let total: i64 = multiply_ids(&sorted_vector);
-
-  println!("Total: {}", total);
+  //==== Multiply the top 3 most common ID values ====
+  let total_highest: i64 = multiply_ids(&sorted_vector, true);
+  //and least common
+  let total_lowest: i64 = multiply_ids(&sorted_vector, false);
+  
+  println!("Highest total (Part 1): {}", total_highest);
+  println!("Highest total (Part 2): {}", total_lowest);
+  
 }
 
-fn multiply_ids(sorted_ids: &Vec<(&i32, &i32)>) -> i64 {
+fn multiply_ids(sorted_ids: &Vec<(&i32, &i32)>, find_highest: bool) -> i64 {
   let mut total: i64 = 1;
 
-  for (id, _) in sorted_ids.iter().take(3) {
-    total *= i64::from(**id);
+  if find_highest {
+    for (id, _) in sorted_ids.iter().take(3) {
+      total *= i64::from(**id);
+    }
+  }
+  else{
+    //.rev iterates backwards through vector
+    for (id, _) in sorted_ids.iter().rev().take(3) {
+      total *= i64::from(**id);
+    }
   }
 
   return total;
