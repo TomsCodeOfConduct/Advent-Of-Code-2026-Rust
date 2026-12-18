@@ -2,8 +2,8 @@
 use std::io;
 
 fn main() {
+  let colours = ['r','o','y','g','b','v'];
   let mut input = String::new();
-  let colours = ['r,'o']
 
   io::stdin().read_line(&mut input).unwrap();
 
